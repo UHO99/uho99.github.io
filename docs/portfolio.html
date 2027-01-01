@@ -425,7 +425,65 @@
   <div class="foot"><span>엄주호 · Portfolio</span><span>08</span></div>
 </section>
 
-<!-- 9. 기타 + 자격 + 연락처 -->
+<!-- 9. Wordict -->
+<section class="page">
+  <p class="eyebrow">Featured Project · 06</p>
+  <h2>Wordict</h2>
+  <p class="lead">외국어부터 의학·법률 용어까지, 외워야 하는 단어를 게임으로 익히는 단어 학습 앱</p>
+  <p class="meta" style="margin-top:1.5mm">개인 프로젝트 · 1인 · 2026.01 - 진행 중 · <a href="https://play.google.com/store/apps/details?id=language.memory.langory">Google Play</a> · <a href="https://www.instagram.com/wor.dict/">Instagram @wor.dict</a></p>
+
+  <div class="row sec" style="margin-top:6mm">
+    <div class="card soft">
+      <h3 style="margin-top:0">문제</h3>
+      <p>단어장은 앞부분만 보다가 그만두기 쉽습니다. 외국어뿐 아니라 의사나 법조인이 쓰는 전문 단어도 반복해서 외우는 일은 지루합니다.</p>
+    </div>
+    <div class="card soft">
+      <h3 style="margin-top:0">해결</h3>
+      <p>크로스워드, 단어 퀴즈, 플래시 카드, 한자 읽기로 단어를 익힙니다. 전문 용어도 내 단어장에 직접 넣거나 엑셀로 가져오면 게임으로 외울 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="row sec" style="margin-top:6mm">
+    <div class="card stat"><div class="n">50+</div><div class="l">Google Play 다운로드</div></div>
+    <div class="card stat"><div class="n">36,568</div><div class="l">4개 언어 사전 단어</div></div>
+    <div class="card stat"><div class="n">0.12s</div><div class="l">단어 300개 가져오기<br>(개선 전 20.8초)</div></div>
+  </div>
+
+  <img src="images/wordict-screens.jpg" alt="Wordict 앱 화면: 크로스워드, 사전, 내 단어장, 오답 복습" width="2232" height="960" style="display:block;width:125mm;height:auto;margin:5mm auto 0">
+
+  <h3>구현 내용</h3>
+  <table>
+    <tr><th style="width:30mm">영역</th><th>내용</th></tr>
+    <tr><td><b>답 채점</b></td><td>띄어쓰기, 전각/반각, 가타카나, 병음 성조 차이를 처리. 힌트만으로 구별할 수 없는 뜻이 같은 다른 단어는 오답으로 세지 않고 안내</td></tr>
+    <tr><td><b>크로스워드 생성</b></td><td>난이도별 5x5, 9x9, 14x14 퍼즐을 자동 생성하고 교차하는 글자를 검증. 별도 isolate에서 실행해 화면이 멈추지 않게 함</td></tr>
+    <tr><td><b>결제</b></td><td>앱을 켜거나 돌아올 때 Google Play 구매 내역과 대조해 환불, 승인 대기, 앱이 꺼진 사이 끝난 결제를 반영</td></tr>
+    <tr><td><b>기록 이전</b></td><td>철자만으로 저장하던 오답을 단어별 ID로 바꾸고, 예전 기록은 자동으로 옮겨 기존 사용자의 기록 유지</td></tr>
+  </table>
+
+  <h3>Tech</h3>
+  <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Riverpod</span><span class="tag">Google Play 결제</span><span class="tag">AdMob</span><span class="tag">Python</span><span class="tag">Remotion</span><span class="tag">Claude Code</span><span class="tag">Google Ads</span></div>
+
+  <div class="foot"><span>엄주호 · Portfolio</span><span>09</span></div>
+</section>
+
+<!-- 10. Wordict 홍보 -->
+<section class="page">
+  <p class="eyebrow">Featured Project · 06 - Promotion</p>
+  <h2>Remotion 애니메이션과 광고</h2>
+  <p class="lead">Claude Code로 애니메이션을 코드로 작성하고, 인스타그램 릴스와 Google Ads로 앱을 알렸습니다.</p>
+  <p class="meta" style="margin:1.5mm 0 6mm"><a href="https://www.instagram.com/wor.dict/">instagram.com/wor.dict</a></p>
+
+  <img src="images/wordict-promo.jpg" alt="Remotion으로 만든 인스타그램 릴스 3장면과 Google Ads 영상 2장면" width="2360" height="900" style="display:block;width:100%;height:auto;margin:0 0 5mm">
+  <table>
+    <tr><th style="width:30mm">채널</th><th>내용</th></tr>
+    <tr><td><b>인스타그램 릴스</b></td><td>Remotion과 Claude Code로 애니메이션을 코드로 작성해 한자 퀴즈 릴스 2편 제작. <a href="https://www.instagram.com/wor.dict/">instagram.com/wor.dict</a></td></tr>
+    <tr><td><b>Google Ads</b></td><td>영상 6편과 세로 이미지 4종 제작. 눌리지 않는 버튼이나 빈 입력칸처럼 광고 정책에 걸릴 수 있는 요소는 빼고 다시 제작</td></tr>
+  </table>
+
+  <div class="foot"><span>엄주호 · Portfolio</span><span>10</span></div>
+</section>
+
+<!-- 11. 기타 + 자격 + 연락처 -->
 <section class="page">
   <p class="eyebrow">Other Project</p>
   <h2>よちよち (YochiYochi)</h2>
@@ -450,7 +508,7 @@
     </div>
   </div>
 
-  <div class="foot"><span>엄주호 · Portfolio</span><span>09</span></div>
+  <div class="foot"><span>엄주호 · Portfolio</span><span>11</span></div>
 </section>
 
 </body>
