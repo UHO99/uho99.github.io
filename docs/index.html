@@ -92,7 +92,7 @@
 </style>
 </head>
 <body>
-<nav><div class="in"><span class="name">엄주호</span><a href="#newvent">NewVent</a><a href="#highfive">HighFive</a><a href="#proxy">Proxy</a><a href="#chatflow">ChatFlow</a><a href="#studyroom">StudyRoom</a><a href="#wordict">Wordict</a><a href="#etc">Contact</a><a class="pdf" href="엄주호_포트폴리오.pdf">PDF</a></div></nav>
+<nav><div class="in"><span class="name">엄주호</span><a href="#newvent">NewVent</a><a href="#highfive">HighFive</a><a href="#proxy">Proxy</a><a href="#chatflow">ChatFlow</a><a href="#studyroom">StudyRoom</a><a href="#wordict">Wordict</a><a href="#maldam">maldam</a><a href="#etc">Contact</a><a class="pdf" href="엄주호_포트폴리오.pdf">PDF</a></div></nav>
 
 <!-- 1. 소개 -->
 <section class="page" id="intro">
@@ -509,7 +509,57 @@
   <div class="foot"><span>엄주호 · Portfolio</span><span>09</span></div>
 </section>
 
-<!-- 10. 기타 + 자격 + 연락처 -->
+<!-- 10. maldam -->
+<section class="page" id="maldam">
+  <p class="eyebrow">Featured Project · 07</p>
+  <h2>maldam (말담)</h2>
+  <p class="lead">웹, Android, iOS, Python에서 같은 방식으로 쓰는 실시간 채팅 SDK와 서버</p>
+  <p class="meta" style="margin-top:1.5mm">개인 프로젝트 · 1인 (Claude Code 활용) · 2026.12.30 - 진행 중 · 비공개 저장소, 패키지 미배포</p>
+
+  <div class="row sec" style="margin-top:5mm">
+    <div class="card soft">
+      <h3 style="margin-top:0">문제</h3>
+      <p>재접속, 오프라인 전송, 암호화를 언어마다 따로 만들면 동작이 달라지기 쉽고, 메시지가 빠지거나 순서가 바뀔 수 있습니다.</p>
+    </div>
+    <div class="card soft">
+      <h3 style="margin-top:0">해결</h3>
+      <p>핵심 로직을 Rust 코어 하나에 모으고 언어별 SDK는 얇게 구성했습니다. 화면 없이 기능만 제공하고, 종단간 암호화는 방마다 고릅니다.</p>
+    </div>
+  </div>
+
+  <div class="row sec" style="margin-top:5mm">
+    <div class="card stat"><div class="n">7ms</div><div class="l">초당 12,000건 저장 확인 중앙값<br>(개선 전 약 720ms)</div></div>
+    <div class="card stat"><div class="n">146MB</div><div class="l">접속 10,000개 서버 메모리<br>(개선 전 1.3GB)</div></div>
+    <div class="card stat"><div class="n">200</div><div class="l">자동 시험<br>(CI 작업 19개 통과)</div></div>
+  </div>
+  <p class="meta" style="margin-top:1.5mm">성능은 개발용 PC 한 대에서 측정. 실제 네트워크 지연은 포함되지 않음</p>
+
+  <h3>메시지 저장과 전달</h3>
+  <div class="flow">
+    <div><b>앱에서 전송</b>client_id를 붙여<br>대기 목록에 저장</div>
+    <div><b>중복 확인</b>같은 client_id면<br>처음 결과 반환</div>
+    <div class="hot"><b>묶음 저장</b>방마다 1씩 커지는<br>번호 부여</div>
+    <div><b>저장 확인</b>DB에 확정된<br>뒤에만 응답</div>
+    <div><b>방에 전달</b>빠진 번호는<br>받는 쪽이 채움</div>
+  </div>
+
+  <h3>구현 내용</h3>
+  <table>
+    <tr><th style="width:30mm">영역</th><th>내용</th></tr>
+    <tr><td><b>저장 병목 개선</b></td><td>저장 순서 대기가 원인이라고 예상했지만, 측정해 보니 저장 102번에 멤버 조회가 18,393번 실행됨. 방마다 하던 조회를 한 번으로 합쳐 해결</td></tr>
+    <tr><td><b>메시지 순서</b></td><td>앞 메시지 저장이 실패하면 뒤 메시지가 먼저 저장되던 문제 수정. 연결을 닫고 다시 접속해 순서대로 보내게 함</td></tr>
+    <tr><td><b>서버 여러 대</b></td><td>순서는 PostgreSQL이 정하고 Redis는 알림만 담당. Kubernetes에서 서버를 늘리고 강제 종료해도 메시지가 모두 전달되는지 CI에서 시험</td></tr>
+    <tr><td><b>종단간 암호화</b></td><td>MLS 표준(OpenMLS) 적용. 서버는 암호문만 저장하고, 두 사용자가 안전 코드를 비교해 키 바꿔치기를 확인. 외부 보안 검토는 아직 받지 않음</td></tr>
+    <tr><td><b>이벤트 전송</b></td><td>메시지와 같은 트랜잭션에 이벤트를 기록해 서버가 멈춰도 이어서 전송. 웹훅, Kafka, RabbitMQ, Redis Streams 지원</td></tr>
+  </table>
+
+  <h3>Tech</h3>
+  <div class="tags"><span class="tag">Rust</span><span class="tag">Tokio</span><span class="tag">WebSocket</span><span class="tag">Protobuf</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">UniFFI</span><span class="tag">WebAssembly</span><span class="tag">OpenMLS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">GitHub Actions</span><span class="tag">Claude Code</span></div>
+
+  <div class="foot"><span>엄주호 · Portfolio</span><span>10</span></div>
+</section>
+
+<!-- 11. 기타 + 자격 + 연락처 -->
 <section class="page" id="etc">
   <p class="eyebrow">Other Project</p>
   <h2>よちよち (YochiYochi)</h2>
@@ -534,7 +584,7 @@
     </div>
   </div>
 
-  <div class="foot"><span>엄주호 · Portfolio</span><span>10</span></div>
+  <div class="foot"><span>엄주호 · Portfolio</span><span>11</span></div>
 </section>
 
 </body>
